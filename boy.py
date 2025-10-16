@@ -50,6 +50,9 @@ class AutoRun:
         elif self.boy.x<20:
             self.boy.dir=self.boy.face_dir=1
 
+        if get_time()-self.boy.start_time>5:
+            self.boy.state_machine.handle_state_event(('TIME_OUT',None))
+
     def draw(self):
         if self.boy.face_dir == 1: # right
             self.boy.image.clip_draw(self.boy.frame * 100, 300, 100, 100, self.boy.x, self.boy.y,100*self.boy.scale,100*self.boy.scale)
