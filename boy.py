@@ -30,6 +30,8 @@ class AutoRun:
 
     def enter(self,e):
        self.boy.start_time=get_time()
+       if self.boy.dir==0:
+           self.boy.dir=self.boy.face_dir
        self.boy.speed=15
 
 
