@@ -36,6 +36,7 @@ class AutoRun:
 
 
     def exit(self,e):
+        self.boy.speed=5
         pass
 
     def do(self):
