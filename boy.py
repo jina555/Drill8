@@ -55,9 +55,9 @@ class AutoRun:
 
     def draw(self):
         if self.boy.face_dir == 1: # right
-            self.boy.image.clip_draw(self.boy.frame * 100, 300, 100, 100, self.boy.x, self.boy.y,100*self.boy.scale,100*self.boy.scale)
+            self.boy.image.clip_draw(self.boy.frame * 100, 300, 100, 100, self.boy.x, self.boy.y+25,100*self.boy.scale,100*self.boy.scale)
         else: # face_dir == -1: # left
-            self.boy.image.clip_draw(self.boy.frame * 100, 200, 100, 100, self.boy.x, self.boy.y,100*self.boy.scale,100*self.boy.scale)
+            self.boy.image.clip_draw(self.boy.frame * 100, 200, 100, 100, self.boy.x, self.boy.y+25,100*self.boy.scale,100*self.boy.scale)
 
 class Run:
 
