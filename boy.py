@@ -29,11 +29,8 @@ class AutoRun:
         self.boy = boy
 
     def enter(self,e):
-        if right_down(e) or left_up(e):
-            self.boy.dir=self.boy.face_dir=1
-        elif left_down(e) or right_up(e):
-            self.boy.dir=self.boy.face_dir=-1
-
+       self.boy.start_time=get_time()
+       self.boy.speed=15
 
 
     def exit(self,e):
@@ -41,7 +38,7 @@ class AutoRun:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.dir *5
+        self.boy.x += self.boy.dir * self.boy.speed
 
     def draw(self):
         if self.boy.face_dir == 1: # right
@@ -61,13 +58,12 @@ class Run:
             self.boy.dir=self.boy.face_dir=-1
 
 
-
     def exit(self,e):
         pass
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.dir *5
+        self.boy.x += self.boy.dir * 5
 
     def draw(self):
         if self.boy.face_dir == 1: # right
@@ -129,12 +125,14 @@ class Boy:
         self.IDLE = Idle(self)
         self.SLEEP = Sleep(self)
         self.RUN = Run(self)
+        self.AUTORUN = AutoRun(self)
         self.state_machine = StateMachine(
             self.IDLE,
 {
                 self.SLEEP:{space_down:self.IDLE},
-                self.IDLE:{time_out:self.SLEEP, right_down:self.RUN, left_down:self.RUN,right_up:self.RUN,left_up:self.RUN},
-                self.RUN:{right_up:self.IDLE,left_up:self.IDLE,right_down:self.RUN,left_down:self.IDLE}
+                self.IDLE:{time_out:self.SLEEP, right_down:self.RUN, left_down:self.RUN,right_up:self.RUN,left_up:self.RUN,a_down:self.AUTORUN},
+                self.RUN:{right_up:self.IDLE,left_up:self.IDLE,right_down:self.RUN,left_down:self.IDLE},
+                self.AUTORUN:{time_out:self.IDLE,right_down:self.RUN,left_down:self.RUN}
              }
         )
 
