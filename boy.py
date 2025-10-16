@@ -45,6 +45,11 @@ class AutoRun:
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir * self.boy.speed
 
+        if self.boy.x>780:
+            self.boy.dir=self.boy.face_dir=-1
+        elif self.boy.x<20:
+            self.boy.dir=self.boy.face_dir=1
+
     def draw(self):
         if self.boy.face_dir == 1: # right
             self.boy.image.clip_draw(self.boy.frame * 100, 300, 100, 100, self.boy.x, self.boy.y,100*self.boy.scale,100*self.boy.scale)
